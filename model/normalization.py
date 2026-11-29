@@ -16,6 +16,10 @@ class Solution:
         var = np.mean((x - mean)**2)
         eps = 10**(-5)
 
+        print('mean: ', mean)
+        print('var: ', var)
+        print('eps: ', eps)
+
         x_hat = (x - mean) / np.sqrt(var + eps)
 
         out = gamma * x_hat + beta
