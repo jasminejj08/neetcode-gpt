@@ -14,13 +14,14 @@ class Solution:
 
         mean = np.mean(x)
         var = np.mean((x - mean)**2)
-        eps = 10**(-5)
+        # eps = 10**(-5)
 
-        print('mean: ', mean)
-        print('var: ', var)
-        print('eps: ', eps)
+        # print('mean: ', mean)
+        # print('var: ', var)
+        # print('eps: ', eps)
 
-        x_hat = (x - mean) / np.sqrt(var + eps)
+        # x_hat = (x - mean) / np.sqrt(var + eps)
+        x_hat = (x - mean) / np.sqrt(var + (10**(-5)))
 
         out = gamma * x_hat + beta
 
