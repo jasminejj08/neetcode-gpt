@@ -27,7 +27,7 @@ class Solution:
 
             y_hat = X @ w + b
 
-            n = len(y)
+            n = n_samples
 
 
             L = (1/n) * np.sum((y_hat - y)**2)
