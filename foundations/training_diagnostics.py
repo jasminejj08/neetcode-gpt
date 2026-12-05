@@ -92,11 +92,11 @@ class Solution:
 
         if any(layer['dead_fraction'] > 0.5 for layer in activation_stats):
             return 'dead_neurons'
-        if any(layer['norm'] > 1000 for layer in gradient_stats):
+        elif any(layer['norm'] > 1000 for layer in gradient_stats):
             return 'exploding_gradients'
-        if gradient_stats[-1]['norm'] < 1e-5:
+        elif gradient_stats[-1]['norm'] < 1e-5:
             return 'vanishing_gradients'
-        if any(layer['std'] > 10.0 for layer in activation_stats):
+        elif any(layer['std'] > 10.0 for layer in activation_stats):
             return 'exploding_gradients'
         elif any(layer['std'] < 0.1 for layer in activation_stats):
             return 'vanishing_gradients'
