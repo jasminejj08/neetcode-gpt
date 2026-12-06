@@ -13,38 +13,66 @@ class Solution:
         stats = []
         # layer_n = 0
 
-        with torch.no_grad():
-            ## go through each layer (a module in pytorch) in the network and pass input through it 
-            for module in model.children():
-                x = module(x)
+        # with torch.no_grad():
+        #     ## go through each layer (a module in pytorch) in the network and pass input through it 
+        #     for module in model.children():
+        #         x = module(x)
 
-                ## if that layer is a linear layer (nn.Linear), then get the stats and append them
-                if isinstance(module, nn.Linear):
-                    ## get mean, std, dead_fraction
-                    mean = round(x.mean().item(), 4)
-                    std = round(x.std().item(), 4)
+        #         ## if that layer is a linear layer (nn.Linear), then get the stats and append them
+        #         if isinstance(module, nn.Linear):
+        #             ## get mean, std, dead_fraction
+        #             mean = round(x.mean().item(), 4)
+        #             std = round(x.std().item(), 4)
 
-                    ## for dead_fraction
-                    ## edge case for if we have a batch (x.dim() = 2, (batch,features)) or just a sample (x.shape = (features,))
+        #             ## for dead_fraction
+        #             ## edge case for if we have a batch (x.dim() = 2, (batch,features)) or just a sample (x.shape = (features,))
 
-                    ## for batching
-                    if x.dim() >= 2:
-                        ## get the number of neurons (cols) that output 1/0 = T/F
-                        zero_neurons = (x <= 0).all(dim=0)
-                        ## convert into float, take the mean and extract the python number from the tensor obj
-                        zero_neurons = zero_neurons.float().mean().item()
+        #             ## for batching
+        #             if x.dim() >= 2:
+        #                 ## get the number of neurons (cols) that output 1/0 = T/F
+        #                 zero_neurons = (x <= 0).all(dim=0)
+        #                 ## convert into float, take the mean and extract the python number from the tensor obj
+        #                 zero_neurons = zero_neurons.float().mean().item()
 
-                        ## round and return
-                        dead_fraction = round(zero_neurons, 4)
+        #                 ## round and return
+        #                 dead_fraction = round(zero_neurons, 4)
                     
-                    else:
-                        ## for a single sample
-                        dead_fraction = round((x <= 0).float().mean().item(), 4)                    
+        #             else:
+        #                 ## for a single sample
+        #                 dead_fraction = round((x <= 0).float().mean().item(), 4)                    
 
-                    stats.append({'mean': mean, 'std': std, 'dead_fraction': dead_fraction})
+        #             stats.append({'mean': mean, 'std': std, 'dead_fraction': dead_fraction})
 
         
         ## forward hook version
+
+        def hook(module, input, output):
+            print(type(module).__name__, output.shape)
+            
+            if isinstance(module, nn.Linear):
+                mean = round(output.mean().item(), 4)
+                std = round(output.std().item(), 4)
+
+                if output.dim() >= 2:
+                    dead_frac = round((output <= 0).all(dim=0).float().mean().item(), 4)
+                else:
+                    dead_frac = round((output <= 0).float().mean().item(), 4)
+                
+                stats.append({'mean': mean, 'std': std, 'dead_fraction': dead_frac})
+
+        
+        handles = []
+
+        for m in model.children():
+            handles.append(m.register_forward_hook(hook))
+        
+        with torch.no_grad():
+            model(x)
+
+        for h in handles:
+            h.remove()
+        
+
 
         return stats
 
