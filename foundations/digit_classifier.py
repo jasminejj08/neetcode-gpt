@@ -25,7 +25,8 @@ class Solution(nn.Module):
         # images shape: (batch_size, 784)
         # Return the model's prediction to 4 decimal places
 
-        probs = self.linear_relu_stack(images)
+        with torch.no_grad():
+            probs = self.linear_relu_stack(images)
         
         return torch.round(probs, decimals=4)
 
