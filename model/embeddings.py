@@ -9,7 +9,8 @@ class Solution:
         # Return the embedding vectors for the given token IDs
         # return np.round(your_answer, 5)
 
-        print(embeddings[token_ids])
+        result = np.round(embeddings[token_ids], 5)
+        print('result:', result)
 
 
         return np.round(embeddings[token_ids], 5)
