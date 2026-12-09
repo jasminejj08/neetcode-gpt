@@ -23,7 +23,8 @@ class Solution(nn.Module):
         ## shape: [batch_size, seq_len, embedding_dim] = (2, 12, 16)
         print('embedding layer output (B, T, embed_dim)): ', x)
         # avg into B, embed_dim tensor before linear layer
-        x = x.mean(dim=1)
+        x = x.mean(dim=1) ## avged across the sequence dimension (dim=1)
+        print('after avging: ', x)
 
         x = self.linear(x)
 
