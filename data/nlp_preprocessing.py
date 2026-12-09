@@ -16,7 +16,6 @@ class Solution:
         
         sorted_words = sorted(set(all_words))
 
-        # ids = torch.tensor([i+1 for i in range(len(sorted))])
         ids = {word: i+1 for i, word in enumerate(sorted_words)}
 
         ## step 2 encode each sentence by replacing words with their ids
