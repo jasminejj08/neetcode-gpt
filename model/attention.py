@@ -33,7 +33,7 @@ class SingleHeadAttention(nn.Module):
         print('V shape: ', V.shape)
 
         ## attention scores
-        attention_scores = (Q @ K.mT) / torch.sqrt(torch.tensor(attention_dim))
+        attention_scores = (Q @ K.mT) / (attention_dim ** 0.5)
         print('attention_scores: ', attention_scores)
 
         x, y = attention_scores.shape[0], attention_scores.shape[1]
@@ -53,5 +53,9 @@ class SingleHeadAttention(nn.Module):
         scores = masked_scores.softmax(dim=2)
 
         print('final scores before @ V: ', scores)
+
+        temp = torch.round((scores @ V), decimals=4)
+        print('result: ', temp)
+        print('result shape: ', temp.shape)
 
         return torch.round((scores @ V), decimals=4)
