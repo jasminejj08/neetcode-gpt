@@ -36,12 +36,12 @@ class SingleHeadAttention(nn.Module):
         attention_scores = (Q @ K.mT) / (attention_dim ** 0.5)
         print('attention_scores: ', attention_scores)
 
-        x, y = attention_scores.shape[0], attention_scores.shape[1]
+        x, y, z = attention_scores.shape[0], attention_scores.shape[1], attention_scores.shape[2]
         # print('attention pattern shape:', attention_scores.shape)
 
 
         ## casual mask
-        mask = torch.tril(torch.ones(y, y))
+        mask = torch.tril(torch.ones(y, z))
         print('mask shape: ', mask.shape)
         print('mask: ', mask)
 
@@ -53,5 +53,5 @@ class SingleHeadAttention(nn.Module):
         scores = masked_scores.softmax(dim=2)
 
         print('final scores before @ V: ', scores)
-        
+
         return torch.round((scores @ V), decimals=4)
