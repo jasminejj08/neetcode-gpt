@@ -33,7 +33,8 @@ class SingleHeadAttention(nn.Module):
         print('V shape: ', V.shape)
 
         ## attention scores
-        attention_scores = (Q @ K.mT) / (attention_dim ** 0.5)
+        d_k = K.shape[-1]
+        attention_scores = (Q @ K.mT) / (d_k ** 0.5)
         print('attention_scores: ', attention_scores)
 
         x, y, z = attention_scores.shape[0], attention_scores.shape[1], attention_scores.shape[2]
