@@ -13,9 +13,11 @@ class MultiHeadedSelfAttention(nn.Module):
         # After the heads, add an output projection: nn.Linear(attention_dim, attention_dim, bias=False)
 
 
-        self.heads = nn.ModuleList([
+        self.heads = nn.ModuleList(
           self.SingleHeadAttention(embedding_dim, (attention_dim // num_heads)) for i in range(num_heads)
-        ])
+        )
+
+        print(self.heads)
         
         self.W_O = nn.Linear(attention_dim, attention_dim, bias=False)
         
